@@ -1,0 +1,45 @@
+suite,case_label,input_size,target,approach,found,states_visited,pruned_states,run1_ms,run2_ms,run3_ms,avg_time_ms,min_time_ms,max_time_ms,peak_memory_kb,correctness
+Scaling,EvenList_OddTarget_n4,4,9,Baseline Exhaustive,False,16,0,0.0126,0.0057,0.0056,0.0079,0.0056,0.0126,0.367,PASS
+Scaling,EvenList_OddTarget_n4,4,9,Backtracking (No Pruning),False,31,0,0.0074,0.0058,0.0057,0.0063,0.0057,0.0074,0.289,PASS
+Scaling,EvenList_OddTarget_n4,4,9,Pruning (Rule 1 Only),False,27,7,0.0081,0.0062,0.006,0.0068,0.006,0.0081,0.328,PASS
+Scaling,EvenList_OddTarget_n4,4,9,Pruning (Rule 1 + Rule 2),False,25,8,0.0064,0.006,0.0058,0.006,0.0058,0.0064,0.328,PASS
+Scaling,EvenList_OddTarget_n8,8,17,Baseline Exhaustive,False,256,0,0.1332,0.1305,0.1183,0.1273,0.1183,0.1332,0.398,PASS
+Scaling,EvenList_OddTarget_n8,8,17,Backtracking (No Pruning),False,511,0,0.0815,0.0783,0.0731,0.0776,0.0731,0.0815,0.316,PASS
+Scaling,EvenList_OddTarget_n8,8,17,Pruning (Rule 1 Only),False,189,70,0.0344,0.033,0.0328,0.0334,0.0328,0.0344,0.359,PASS
+Scaling,EvenList_OddTarget_n8,8,17,Pruning (Rule 1 + Rule 2),False,187,71,0.0338,0.0323,0.032,0.0327,0.032,0.0338,0.359,PASS
+Scaling,EvenList_OddTarget_n12,12,25,Baseline Exhaustive,False,4096,0,2.789,2.9172,2.9634,2.8899,2.789,2.9634,0.543,PASS
+Scaling,EvenList_OddTarget_n12,12,25,Backtracking (No Pruning),False,8191,0,1.1612,1.1737,1.1958,1.1769,1.1612,1.1958,0.316,PASS
+Scaling,EvenList_OddTarget_n12,12,25,Pruning (Rule 1 Only),False,827,344,0.1445,0.1369,0.1618,0.1477,0.1369,0.1618,0.445,PASS
+Scaling,EvenList_OddTarget_n12,12,25,Pruning (Rule 1 + Rule 2),False,825,345,0.1497,0.1538,0.1475,0.1503,0.1475,0.1538,0.445,PASS
+Scaling,EvenList_OddTarget_n14,14,29,Baseline Exhaustive,False,16384,0,13.1605,13.631,13.894,13.5618,13.1605,13.894,0.543,PASS
+Scaling,EvenList_OddTarget_n14,14,29,Backtracking (No Pruning),False,32767,0,5.0565,5.0223,5.2102,5.0963,5.0223,5.2102,0.316,PASS
+Scaling,EvenList_OddTarget_n14,14,29,Pruning (Rule 1 Only),False,1547,664,0.2667,0.2728,0.2583,0.2659,0.2583,0.2728,0.461,PASS
+Scaling,EvenList_OddTarget_n14,14,29,Pruning (Rule 1 + Rule 2),False,1545,665,0.2753,0.2908,0.2828,0.283,0.2753,0.2908,0.461,PASS
+Scaling,EvenList_OddTarget_n16,16,33,Baseline Exhaustive,False,65536,0,61.6863,60.9894,59.919,60.8649,59.919,61.6863,0.57,PASS
+Scaling,EvenList_OddTarget_n16,16,33,Backtracking (No Pruning),False,131071,0,20.311,19.3186,19.774,19.8012,19.3186,20.311,0.316,PASS
+Scaling,EvenList_OddTarget_n16,16,33,Pruning (Rule 1 Only),False,2773,1218,0.4961,0.4956,0.5035,0.4984,0.4956,0.5035,0.586,PASS
+Scaling,EvenList_OddTarget_n16,16,33,Pruning (Rule 1 + Rule 2),False,2771,1219,0.524,0.5223,0.5242,0.5235,0.5223,0.5242,0.586,PASS
+Scaling,EvenList_OddTarget_n18,18,37,Baseline Exhaustive,False,262144,0,270.6335,271.0762,271.5148,271.0748,270.6335,271.5148,0.633,PASS
+Scaling,EvenList_OddTarget_n18,18,37,Backtracking (No Pruning),False,524287,0,78.9473,78.0778,79.3248,78.7833,78.0778,79.3248,0.324,PASS
+Scaling,EvenList_OddTarget_n18,18,37,Pruning (Rule 1 Only),False,4757,2126,0.8522,0.8465,0.8484,0.849,0.8465,0.8522,0.738,PASS
+Scaling,EvenList_OddTarget_n18,18,37,Pruning (Rule 1 + Rule 2),False,4755,2127,0.8989,0.8972,0.894,0.8967,0.894,0.8989,0.738,PASS
+Scaling,EvenList_OddTarget_n20,20,41,Baseline Exhaustive,False,1048576,0,1195.0135,1192.2283,1201.8045,1196.3488,1192.2283,1201.8045,0.633,PASS
+Scaling,EvenList_OddTarget_n20,20,41,Backtracking (No Pruning),False,2097151,0,317.2171,312.3833,312.1376,313.9127,312.1376,317.2171,0.379,PASS
+Scaling,EvenList_OddTarget_n20,20,41,Pruning (Rule 1 Only),False,7883,3571,1.4565,1.4303,1.436,1.4409,1.4303,1.4565,0.863,PASS
+Scaling,EvenList_OddTarget_n20,20,41,Pruning (Rule 1 + Rule 2),False,7881,3572,1.5303,1.4829,1.4796,1.4976,1.4796,1.5303,0.863,PASS
+Contrast,"High Overshoot (n=18, even/odd)",18,19,Baseline Exhaustive,False,262144,0,271.5453,276.4988,275.2373,274.4271,271.5453,276.4988,0.633,PASS
+Contrast,"High Overshoot (n=18, even/odd)",18,19,Backtracking (No Pruning),False,524287,0,80.8568,78.5273,77.4851,78.9564,77.4851,80.8568,0.324,PASS
+Contrast,"High Overshoot (n=18, even/odd)",18,19,Pruning (Rule 1 Only),False,877,406,0.1582,0.1502,0.1533,0.1539,0.1502,0.1582,0.738,PASS
+Contrast,"High Overshoot (n=18, even/odd)",18,19,Pruning (Rule 1 + Rule 2),False,877,406,0.152,0.156,0.1637,0.1572,0.152,0.1637,0.738,PASS
+Contrast,"Target > Total Sum (n=18, Rule 2 Rescue)",18,200,Baseline Exhaustive,False,262144,0,270.1212,269.6135,270.6321,270.1223,269.6135,270.6321,0.605,PASS
+Contrast,"Target > Total Sum (n=18, Rule 2 Rescue)",18,200,Backtracking (No Pruning),False,524287,0,78.4205,77.4985,77.2475,77.7222,77.2475,78.4205,0.316,PASS
+Contrast,"Target > Total Sum (n=18, Rule 2 Rescue)",18,200,Pruning (Rule 1 Only),False,524287,0,87.763,87.1533,87.6809,87.5324,87.1533,87.763,0.465,PASS
+Contrast,"Target > Total Sum (n=18, Rule 2 Rescue)",18,200,Pruning (Rule 1 + Rule 2),False,1,1,0.0024,0.0011,0.001,0.0015,0.001,0.0024,0.438,PASS
+Contrast,"Minimal Pruning (n=16, ones+1000)",16,16,Baseline Exhaustive,False,65536,0,64.6918,65.7326,63.5299,64.6514,63.5299,65.7326,0.57,PASS
+Contrast,"Minimal Pruning (n=16, ones+1000)",16,16,Backtracking (No Pruning),False,131071,0,20.8923,20.1081,20.9677,20.656,20.1081,20.9677,0.316,PASS
+Contrast,"Minimal Pruning (n=16, ones+1000)",16,16,Pruning (Rule 1 Only),False,131071,32768,22.8815,22.7173,22.5939,22.7309,22.5939,22.8815,0.914,PASS
+Contrast,"Minimal Pruning (n=16, ones+1000)",16,16,Pruning (Rule 1 + Rule 2),False,131071,32768,24.5424,24.3917,24.3947,24.443,24.3917,24.5424,0.914,PASS
+Contrast,"Late Valid Element (n=16, match at end)",16,5,Baseline Exhaustive,True,65536,0,63.594,62.9214,63.0583,63.1912,62.9214,63.594,0.602,PASS
+Contrast,"Late Valid Element (n=16, match at end)",16,5,Backtracking (No Pruning),True,131070,0,20.3574,20.1658,20.3626,20.2953,20.1658,20.3626,0.484,PASS
+Contrast,"Late Valid Element (n=16, match at end)",16,5,Pruning (Rule 1 Only),True,32,15,0.0095,0.0068,0.0065,0.0076,0.0065,0.0095,0.789,PASS
+Contrast,"Late Valid Element (n=16, match at end)",16,5,Pruning (Rule 1 + Rule 2),True,32,15,0.008,0.0077,0.0076,0.0078,0.0076,0.008,0.789,PASS

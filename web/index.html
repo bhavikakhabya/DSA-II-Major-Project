@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Study 125 — Backtracking Search with Pruning Audit</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: #000000;
+      font-family: "Georgia", "Times New Roman", serif;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 24px 60px;
+    }
+    header {
+      border-bottom: 2px solid #000000;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .eyebrow {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #333333;
+      margin-bottom: 4px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 700;
+    }
+    .meta {
+      text-align: right;
+      font-size: 13px;
+      color: #222222;
+    }
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid #000000;
+      margin-bottom: 24px;
+      gap: 0;
+    }
+    .tab-btn {
+      background: #ffffff;
+      color: #000000;
+      border: 1px solid #000000;
+      border-bottom: none;
+      padding: 10px 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-right: 6px;
+    }
+    .tab-btn.active {
+      background: #000000;
+      color: #ffffff;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .panel-box {
+      border: 1px solid #000000;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      background: #ffffff;
+    }
+    .panel-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 0 12px 0;
+      border-bottom: 1px solid #cccccc;
+      padding-bottom: 6px;
+    }
+    .input-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+    label {
+      display: block;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #000000;
+      background: #ffffff;
+      color: #000000;
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 14px;
+    }
+    button.primary {
+      background: #000000;
+      color: #ffffff;
+      border: 1px solid #000000;
+      padding: 10px 22px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.primary:hover { background: #222222; }
+    .presets {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .preset-label {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      margin-right: 4px;
+    }
+    button.preset {
+      background: #ffffff;
+      color: #000000;
+      border: 1px solid #000000;
+      padding: 5px 10px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    button.preset:hover {
+      background: #000000;
+      color: #ffffff;
+    }
+    .error-box {
+      border: 2px solid #000000;
+      background: #f5f5f5;
+      padding: 10px 14px;
+      margin-top: 12px;
+      font-weight: 700;
+      display: none;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid #000000;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #000000;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .mono {
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 13px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      border: 1px solid #000000;
+      padding: 12px 14px;
+      background: #ffffff;
+    }
+    .kpi-label {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #444444;
+      font-weight: 700;
+    }
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 240px 1fr 90px;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .bar-track {
+      height: 18px;
+      border: 1px solid #000000;
+      background: #ffffff;
+      width: 100%;
+    }
+    .bar-fill {
+      height: 100%;
+      background: #000000;
+    }
+    .notice {
+      border-left: 4px solid #000000;
+      background: #f7f7f7;
+      padding: 10px 14px;
+      margin-top: 14px;
+      font-size: 14px;
+    }
+    .graph-img {
+      width: 100%;
+      border: 1px solid #000000;
+      margin-top: 8px;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 780px) {
+      .input-grid, .kpi-grid, .two-col { grid-template-columns: 1fr; }
+      .bar-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="eyebrow">ITM Skills University &bull; DSA II &bull; Case Study No. 125</div>
+        <h1>Backtracking Search with Pruning Audit</h1>
+      </div>
+      <div class="meta">
+        <div><strong>Submitted By:</strong> Bhavika Khabya</div>
+        <div><strong>Roll Number:</strong> 150096725198 &bull; B.Tech CSE</div>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('demo', this)">1. Live Pruning Audit</button>
+      <button class="tab-btn" onclick="switchTab('benchmarks', this)">2. Benchmark Results &amp; Graphs</button>
+      <button class="tab-btn" onclick="switchTab('theory', this)">3. Algorithm &amp; Viva Summary</button>
+    </div>
+
+    <div id="tab-demo" class="tab-panel active">
+      <div class="panel-box">
+        <div class="panel-title">Subset Sum Input Configuration (Positive Integers)</div>
+        <div class="input-grid">
+          <div>
+            <label for="numbersInput">Input Numbers (space or comma separated)</label>
+            <input id="numbersInput" type="text" value="2, 3, 5, 7" />
+          </div>
+          <div>
+            <label for="targetInput">Target Sum</label>
+            <input id="targetInput" type="number" value="10" min="0" />
+          </div>
+          <div>
+            <button class="primary" onclick="runAudit()">Run Audit</button>
+          </div>
+        </div>
+
+        <div class="presets">
+          <span class="preset-label">Panelist Presets:</span>
+          <button class="preset" onclick="loadPreset('2, 3, 5, 7', 10)">Standard ([2,3,5,7], 10)</button>
+          <button class="preset" onclick="loadPreset('2, 4, 6, 8, 10, 12, 14, 16, 18, 20', 21)">Pruning Excels (Even/Odd, n=10)</button>
+          <button class="preset" onclick="loadPreset('1, 2, 3, 4, 5, 6, 7, 8, 9, 10', 100)">Rule 2 Rescue (Target &gt; Sum)</button>
+          <button class="preset" onclick="loadPreset('1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 100', 11)">Minimal Benefit (Ones+100)</button>
+          <button class="preset" onclick="loadPreset('6, 3, 2', 8)">Unsafe Counterexample ([6,3,2], 8)</button>
+        </div>
+
+        <div id="errorBox" class="error-box"></div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Subset Found?</div>
+          <div class="kpi-value" id="kpiFound">-</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Valid Subset (Pruned)</div>
+          <div class="kpi-value mono" id="kpiSubset">-</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">State Reduction vs Unpruned</div>
+          <div class="kpi-value" id="kpiReduction">-</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Consistency Check</div>
+          <div class="kpi-value" id="kpiConsistency">-</div>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <div class="panel-title">Approach Comparison Audit</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Approach</th>
+              <th>Found?</th>
+              <th>Valid Subset</th>
+              <th>States Visited</th>
+              <th>Pruned States</th>
+              <th>Time (ms)</th>
+            </tr>
+          </thead>
+          <tbody id="resultsTableBody"></tbody>
+        </table>
+
+        <div style="margin-top: 18px;">
+          <div class="panel-title" style="font-size: 15px;">Visual Comparison: States Visited</div>
+          <div id="barChartArea"></div>
+        </div>
+
+        <div id="unsafeNotice" class="notice" style="display:none;"></div>
+      </div>
+
+      <div class="panel-box" id="traceBox">
+        <div class="panel-title">Step-by-Step Decision Trace (Pruning Rule 1 + Rule 2, n &le; 6)</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Step</th>
+              <th>Index</th>
+              <th>Current Subset</th>
+              <th>Current Sum</th>
+              <th>Remaining Sum</th>
+              <th>Decision</th>
+              <th>Reason</th>
+            </tr>
+          </thead>
+          <tbody id="traceTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="tab-benchmarks" class="tab-panel">
+      <div class="panel-box">
+        <div class="panel-title">Measured Performance Graphs</div>
+        <p style="margin-top:0;">Generated directly by running <span class="mono">benchmark.py</span> across input sizes n = 4 to 20 (3 repeats per point) and 4 contrast scenarios.</p>
+        <img class="graph-img" src="/results/performance_graph.png" alt="Scaling Performance Graph" />
+        <img class="graph-img" src="/results/scenario_comparison.png" alt="Scenario Comparison Graph" style="margin-top:16px;" />
+      </div>
+
+      <div class="panel-box">
+        <div class="panel-title">Measured Benchmark Data Table (<span class="mono">results/benchmark_results.csv</span>)</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Suite</th>
+              <th>Size</th>
+              <th>Target</th>
+              <th>Approach</th>
+              <th>Visited</th>
+              <th>Pruned</th>
+              <th>Avg (ms)</th>
+              <th>Peak Mem (KB)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="benchmarkTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="tab-theory" class="tab-panel">
+      <div class="two-col">
+        <div class="panel-box">
+          <div class="panel-title">Three Compared Approaches</div>
+          <p><strong>1. Baseline Exhaustive Search:</strong> Checks all 2<sup>n</sup> subsets iteratively using binary representation. Never prunes. Serves as our correctness oracle.</p>
+          <p><strong>2. Backtracking without Pruning:</strong> Explores the binary include/exclude recursion tree down to leaves (worst-case 2<sup>n+1</sup> - 1 states).</p>
+          <p><strong>3. Backtracking with Safe Pruning:</strong> Adds two mathematically safe bounds to cut impossible subtrees early.</p>
+        </div>
+        <div class="panel-box">
+          <div class="panel-title">Two Safe Pruning Conditions</div>
+          <p><strong>Rule 1 (Overshoot):</strong> If <span class="mono">current_sum &gt; target</span>, stop. Safe because all numbers are positive (&gt; 0), so adding more only increases the sum.</p>
+          <p><strong>Rule 2 (Unreachable):</strong> If <span class="mono">current_sum + remaining_sum[i] &lt; target</span>, stop. Safe because even adding every remaining number cannot reach target.</p>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <div class="panel-title">Correctness Invariants &amp; Key Viva Takeaways</div>
+        <ul>
+          <li><strong>Invariant 1:</strong> At depth <span class="mono">i</span>, <span class="mono">current_sum</span> always equals the exact sum of elements in <span class="mono">current_subset</span>.</li>
+          <li><strong>Invariant 2:</strong> Every element in <span class="mono">current_subset</span> comes from <span class="mono">numbers[0..i-1]</span> without exceeding its input multiplicity.</li>
+          <li><strong>Invariant 3:</strong> Any pruned branch contains zero valid completions, preserving exact equivalence with Baseline Exhaustive Search.</li>
+          <li><strong>Overhead Lesson:</strong> On inputs like <span class="mono">[1]*15 + [1000], target=16</span>, pruning cannot cut early and becomes ~19% slower than unpruned backtracking due to check overhead.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function switchTab(tabName, btn) {
+      var panels = document.querySelectorAll('.tab-panel');
+      for (var i = 0; i < panels.length; i++) {
+        panels[i].classList.remove('active');
+      }
+      var btns = document.querySelectorAll('.tab-btn');
+      for (var j = 0; j < btns.length; j++) {
+        btns[j].classList.remove('active');
+      }
+      document.getElementById('tab-' + tabName).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function loadPreset(numsStr, targetVal) {
+      document.getElementById('numbersInput').value = numsStr;
+      document.getElementById('targetInput').value = targetVal;
+      runAudit();
+    }
+
+    function parseNumbers(raw) {
+      var cleaned = raw.replace(/,/g, ' ').trim();
+      if (!cleaned) return [];
+      var parts = cleaned.split(/\s+/);
+      var out = [];
+      for (var i = 0; i < parts.length; i++) {
+        var val = Number(parts[i]);
+        if (!Number.isInteger(val)) {
+          throw new Error("All entries must be integers.");
+        }
+        out.push(val);
+      }
+      return out;
+    }
+
+    async function runAudit() {
+      var errBox = document.getElementById('errorBox');
+      errBox.style.display = 'none';
+
+      var nums;
+      var target = Number(document.getElementById('targetInput').value);
+      try {
+        nums = parseNumbers(document.getElementById('numbersInput').value);
+        if (!Number.isInteger(target)) throw new Error("Target must be an integer.");
+      } catch (e) {
+        errBox.textContent = e.message;
+        errBox.style.display = 'block';
+        return;
+      }
+
+      var resp = await fetch('/api/solve', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ numbers: nums, target: target })
+      });
+      var data = await resp.json();
+      if (!resp.ok) {
+        errBox.textContent = data.error || 'Error running solver.';
+        errBox.style.display = 'block';
+        return;
+      }
+
+      renderResults(data);
+    }
+
+    function renderResults(data) {
+      var results = data.results;
+      var pruned = results[3];
+      var unpruned = results[1];
+
+      document.getElementById('kpiFound').textContent = pruned.found ? 'YES (True)' : 'NO (False)';
+      document.getElementById('kpiSubset').textContent = pruned.found ? '[' + pruned.subset.join(', ') + ']' : 'None';
+
+      var reduction = 0;
+      if (unpruned.states_visited > 0) {
+        reduction = ((unpruned.states_visited - pruned.states_visited) / unpruned.states_visited) * 100;
+      }
+      document.getElementById('kpiReduction').textContent = reduction.toFixed(1) + '%';
+
+      var allMatch = results.every(function(r) { return r.found === results[0].found; });
+      document.getElementById('kpiConsistency').textContent = allMatch ? 'PASS (All Agree)' : 'FAIL';
+
+      var tbody = document.getElementById('resultsTableBody');
+      tbody.innerHTML = '';
+      var maxStates = 1;
+      for (var i = 0; i < results.length; i++) {
+        if (results[i].states_visited > maxStates) maxStates = results[i].states_visited;
+      }
+
+      var barArea = document.getElementById('barChartArea');
+      barArea.innerHTML = '';
+
+      for (var i = 0; i < results.length; i++) {
+        var r = results[i];
+        var tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td><strong>' + r.approach + '</strong></td>' +
+          '<td>' + (r.found ? 'True' : 'False') + '</td>' +
+          '<td class="mono">' + (r.found ? '[' + r.subset.join(', ') + ']' : '-') + '</td>' +
+          '<td class="mono">' + r.states_visited + '</td>' +
+          '<td class="mono">' + r.pruned_states + '</td>' +
+          '<td class="mono">' + r.time_ms.toFixed(4) + '</td>';
+        tbody.appendChild(tr);
+
+        var pct = Math.max(2, (r.states_visited / maxStates) * 100);
+        var barRow = document.createElement('div');
+        barRow.className = 'bar-row';
+        barRow.innerHTML =
+          '<div>' + r.approach + '</div>' +
+          '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;"></div></div>' +
+          '<div class="mono" style="text-align:right;">' + r.states_visited + '</div>';
+        barArea.appendChild(barRow);
+      }
+
+      var unsafeBox = document.getElementById('unsafeNotice');
+      if (data.unsafe_demo && data.unsafe_demo.missed_valid) {
+        unsafeBox.style.display = 'block';
+        unsafeBox.innerHTML = '<strong>Unsafe Pruning Counterexample Triggered:</strong> The unsafe rule returned <strong>False</strong> and silently missed the valid subset because it discarded the exclude branch when <span class="mono">current_sum + numbers[i] &gt; target</span>.';
+      } else {
+        unsafeBox.style.display = 'none';
+      }
+
+      var traceBox = document.getElementById('traceBox');
+      var traceBody = document.getElementById('traceTableBody');
+      traceBody.innerHTML = '';
+      if (data.trace && data.trace.length > 0) {
+        traceBox.style.display = 'block';
+        for (var k = 0; k < data.trace.length; k++) {
+          var step = data.trace[k];
+          var tr2 = document.createElement('tr');
+          tr2.innerHTML =
+            '<td class="mono">' + (k + 1) + '</td>' +
+            '<td class="mono">' + step.index + '</td>' +
+            '<td class="mono">[' + step.subset.join(', ') + ']</td>' +
+            '<td class="mono">' + step.current_sum + '</td>' +
+            '<td class="mono">' + step.remaining_max + '</td>' +
+            '<td><strong>' + step.status + '</strong></td>' +
+            '<td>' + step.reason + '</td>';
+          traceBody.appendChild(tr2);
+        }
+      } else {
+        traceBox.style.display = 'none';
+      }
+    }
+
+    async function loadBenchmarks() {
+      var resp = await fetch('/api/benchmarks');
+      var data = await resp.json();
+      var tbody = document.getElementById('benchmarkTableBody');
+      tbody.innerHTML = '';
+      for (var i = 0; i < data.rows.length; i++) {
+        var r = data.rows[i];
+        var tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td>' + r.suite + '</td>' +
+          '<td class="mono">' + r.input_size + '</td>' +
+          '<td class="mono">' + r.target + '</td>' +
+          '<td>' + r.approach + '</td>' +
+          '<td class="mono">' + r.states_visited + '</td>' +
+          '<td class="mono">' + r.pruned_states + '</td>' +
+          '<td class="mono">' + r.avg_time_ms + '</td>' +
+          '<td class="mono">' + r.peak_memory_kb + '</td>' +
+          '<td><strong>' + r.correctness + '</strong></td>';
+        tbody.appendChild(tr);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      runAudit();
+      loadBenchmarks();
+    });
+  </script>
+</body>
+</html>
+
